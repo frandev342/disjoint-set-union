@@ -75,7 +75,7 @@ void link(Node *x, Node *y) {
 }
 
 // UNION(x, y)
-int unite(DSU *dsu, Node *x, Node *y) {
+int unite(Node *x, Node *y) {
   if (!x || !y)
     return 0;
 
