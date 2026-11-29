@@ -28,6 +28,11 @@ disjoint-set-union/
 │   └── main.c
 ├── experimental-analysis/          # Benchmark reproducible (prueba de cadena / peor caso)
 │   └── benchmark.c
+├── tests/                          # Pruebas unitarias y condiciones límite por variante
+│   ├── test_simple.c
+│   ├── test_weighted.c
+│   ├── test_forest.c
+│   └── test_problem_dsu.c
 ├── Makefile                        # Control centralizado de compilación, pruebas y benchmark
 ├── LICENSE
 └── README.md
@@ -72,9 +77,10 @@ make weighted      # Compila dsu-weighted-union-heuristic/
 make forest        # Compila dsu-disjoint-set-forests/
 make problem       # Compila problem/ -> bin/sol_25d
 make experiment    # Compila experimental-analysis/ -> bin/benchmark
+make tests         # Compila las 4 suites de prueba en bin/tests/
 
 # Ejecutar pruebas y programas
-make test            # Compila todo y valida el caso base n=7 de Codeforces 25D
+make test            # Ejecuta pruebas unitarias, condiciones límite e integración CF 25D
 make run-problem     # Ejecuta bin/sol_25d con el ejemplo de las diapositivas (n=7)
 make run-experiment  # Ejecuta el análisis experimental completo (alias: make bench)
 
@@ -122,6 +128,24 @@ Salida esperada:
 ```
 
 *(Nota: en `problem/main.c`, `base` representa el valor de la raíz actual de la componente del nodo `1`, que tras la primera unión por rango es `2`.)*
+
+---
+
+## Casos de prueba y condiciones límite
+
+- **Ubicación:** `tests/` (`test_simple.c`, `test_weighted.c`, `test_forest.c`, `test_problem_dsu.c`).
+- **Cobertura:**
+  - Punteros `NULL` (`findSet(NULL)`, `unite(NULL, x)`, `initDSU(NULL, ...)`).
+  - Auto-uniones (`unite(x, x)`) y uniones redundantes sobre elementos ya conectados.
+  - Preservación de invariantes: tamaño `length` en unión ponderada; `rank` sin cambios tras compresión de caminos, acortamiento real de `parent` a la raíz y monotonía estricta `x->rank < x->parent->rank`.
+  - Límites de capacidad en `problem/dsu`: `initDSU` con capacidad `<= 0`, desbordamiento controlado en `makeSet` devolviendo `NULL` y reseteo en `destroyDSU`.
+  - Integración en `bin/sol_25d` con $n = 1$, $n = 2$, árbol sin ciclos ($n = 5$), ejemplo $n = 7$ y grafo con múltiples ciclos y nodo aislado ($n = 6$).
+
+Para ejecutar todas las pruebas:
+
+```bash
+make test
+```
 
 ---
 
