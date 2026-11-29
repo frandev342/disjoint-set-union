@@ -30,7 +30,7 @@ int main() {
             arr[dia][1] = d2;
             dia++;
         } else {
-            unite(&dsu, n1, n2);
+            unite(n1, n2);
         }
     }
 
@@ -44,7 +44,7 @@ int main() {
         Node *nCand = dsu.nodes[cand - 1];
         arr[i][2] = base->value;
         arr[i][3] = cand;
-        unite(&dsu, base, nCand);
+        unite(base, nCand);
         base = findSet(dsu.nodes[0]);
     }
 

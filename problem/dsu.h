@@ -19,6 +19,6 @@ void destroyDSU(DSU *dsu);
 Node *makeSet(DSU *dsu, int value);
 Node *findSet(Node *x);
 void link(Node *x, Node *y);
-int unite(DSU *dsu, Node *x, Node *y);
+int unite(Node *x, Node *y);
 
 #endif
